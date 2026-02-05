@@ -13,52 +13,62 @@
 
     <div class="food-selection">
       <div class="food-item">
-        <img src="food/burgers.jpeg" alt="Burgers, fries and fried chicken" />
+        <img src="food/burger_fries.jpg" alt="Burgers and fries" />
         <label
           ><input
             type="checkbox"
             name="food"
-            value="Burgers, fries and fried chicken"
+            value="Burgers and fries"
           />
-          burgers and fried chicken</label
+          Burger and Fries</label
         >
       </div>
       <div class="food-item">
-        <img src="food/dog.jpeg" alt="dog" />
+        <img src="food/hakkaNoodles.jpg" alt="noodles" />
         <label
-          ><input type="checkbox" name="food" value="hotdog" /> hotdog</label
+          ><input type="checkbox" name="food" value="veg hakka noodles" /> Veg Hakka Noodles</label
         >
       </div>
       <div class="food-item">
-        <img src="food/koreanfood.jpeg" alt="koreanfood" />
+        <img src="food/dosa.jpg" alt="masala dosa" />
         <label
-          ><input type="checkbox" name="food" value="Korean food" /> korean
-          food</label
+          ><input type="checkbox" name="food" value="masala dosa" /> Masala Dosa</label
         >
       </div>
       <div class="food-item">
-        <img src="food/pasta.jpeg" alt="pasta" />
-        <label><input type="checkbox" name="food" value="pasta" /> pasta</label>
+        <img src="food/whitepasta.jpg" alt="whitepasta" />
+        <label><input type="checkbox" name="food" value="whitepasta" /> White Sauce Pasta</label>
       </div>
       <div class="food-item">
-        <img src="food/pizza.jpeg" alt="pizza" />
-        <label><input type="checkbox" name="food" value="pizza" /> pizza</label>
+        <img src="food/pizza.jpg" alt="pizza" />
+        <label><input type="checkbox" name="food" value="pizza" /> Pizza</label>
       </div>
       <div class="food-item">
-        <img src="food/salad.jpeg" alt="salad" />
-        <label><input type="checkbox" name="food" value="salad" /> salad</label>
+        <img src="food/subway.jpg" alt="subway" />
+        <label><input type="checkbox" name="food" value="subway" /> Subway</label>
       </div>
       <div class="food-item">
-        <img src="food/steak.jpeg" alt="steak" />
-        <label><input type="checkbox" name="food" value="steak" /> steak</label>
+        <img src="food/redpasta.jpg" alt="redpasta" />
+        <label><input type="checkbox" name="food" value="redpasta" /> Red Sauce Pasta</label>
       </div>
       <div class="food-item">
-        <img src="food/sushi.jpeg" alt="sushi" />
-        <label><input type="checkbox" name="food" value="sushi" /> sushi</label>
+        <img src="food/mushroom.jpg" alt="mushroom" />
+        <label><input type="checkbox" name="food" value="mushroom" /> Mushroom/Something Indian</label>
       </div>
     </div>
-    <button class="button" onclick="location.href='dessert.html'">
-      Continue Hihihhh... 
-    </button>
+    <button class="button" onclick="saveFood()">Continue Hihihhh...</button>
+    <script>
+      function saveFood() {
+        const selected = [];
+
+        document
+          .querySelectorAll('input[name="food"]:checked')
+          .forEach((cb) => selected.push(cb.value));
+
+        localStorage.setItem("food", JSON.stringify(selected));
+
+        window.location.href = "dessert.html";
+      }
+    </script>
   </body>
 </html>

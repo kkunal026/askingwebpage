@@ -11,44 +11,61 @@
 
     <div class="dessert-selection">
       <div class="dessert-item">
-        <img src="food/boba.jpeg" alt="boba" />
+        <img src="food/brownieIcecream.jpg" alt="brownieIcecream" />
         <label
-          ><input type="checkbox" name="dessert" value="boba" /> boba</label
+          ><input type="checkbox" name="dessert" value="brownieIcecream" /> Brownie with Icecream</label
         >
       </div>
       <div class="dessert-item">
-        <img src="food/churro.jpeg" alt="churro" />
+        <img src="food/cheesecake.jpg" alt="Cheesecake" />
         <label
-          ><input type="checkbox" name="dessert" value="churro" /> churro</label
+          ><input type="checkbox" name="dessert" value="cheesecake" /> Cheesecake</label
         >
       </div>
       <div class="dessert-item">
-        <img src="food/che.jpeg" alt="che" />
-        <label><input type="checkbox" name="dessert" value="che" /> che</label>
+        <img src="food/waffles.jpg" alt="waffles" />
+        <label><input type="checkbox" name="dessert" value="waffles" /> Waffles</label>
       </div>
       <div class="dessert-item">
-        <img src="food/mochi.jpeg" alt="mochi" />
+        <img src="food/tiramisu.jpg" alt="tiramisu" />
         <label
-          ><input type="checkbox" name="dessert" value="mochi" /> mochi</label
+          ><input type="checkbox" name="dessert" value="tiramisu" /> Tiramisu</label
         >
       </div>
       <div class="dessert-item">
-        <img src="food/randombun.jpeg" alt="randombun" />
+        <img src="food/icecream.jpg" alt="icecream" />
         <label
-          ><input type="checkbox" name="dessert" value="randombun" /> random
-          bun</label
+          ><input type="checkbox" name="dessert" value="icecream" /> Icecream</label
         >
       </div>
       <div class="dessert-item">
-        <img src="food/taiyaki.jpeg" alt="taiyaki" />
+        <img src="food/shakes.jpg" alt="shakes" />
         <label
-          ><input type="checkbox" name="dessert" value="taiyaki" />
-          taiyaki</label
+          ><input type="checkbox" name="dessert" value="shakes" /> Shakes</label
+        >
+      </div>
+      <div class="dessert-item">
+        <img src="food/rasmalai.jpg" alt="rasmalai" />
+        <label
+          ><input type="checkbox" name="dessert" value="rasmalai" />
+          Rasmalai</label
         >
       </div>
     </div>
-    <button class="button" onclick="location.href='activities.html'">
-      Continue UwU
-    </button>
+    <button class="button" onclick="saveDessert()">Continue UwU</button>
+
+    <script>
+      function saveDessert() {
+        const selected = [];
+
+        document
+          .querySelectorAll('input[name="dessert"]:checked')
+          .forEach((cb) => selected.push(cb.value));
+
+        localStorage.setItem("dessert", JSON.stringify(selected));
+
+        window.location.href = "activities.html";
+      }
+    </script>
   </body>
 </html>

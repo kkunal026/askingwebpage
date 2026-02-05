@@ -10,13 +10,13 @@
     <div id="activityquestion"><b>What are we doing after?</b></div>
     <div class="activities-selection">
       <div class="activity-item">
-        <img src="activities/aquarium.jpeg" alt="aquarium" />
+        <img src="activities/cafehopping.jpg" alt="cafehopping" />
         <label
           ><input
             type="checkbox"
             name="activities"
-            value="aquarium"
-          />aquarium</label
+            value="cafehopping"
+          />Cafe Hopping</label
         >
       </div>
       <div class="activity-item">
@@ -26,7 +26,7 @@
             type="checkbox"
             name="activities"
             value="arcade"
-          />arcade</label
+          />Arcade</label
         >
       </div>
       <div class="activity-item">
@@ -35,8 +35,8 @@
           ><input
             type="checkbox"
             name="activities"
-            value="cinema"
-          />cinema</label
+            value="movie"
+          />Movie</label
         >
       </div>
       <div class="activity-item">
@@ -45,8 +45,8 @@
           ><input
             type="checkbox"
             name="activities"
-            value="ceramics"
-          />ceramics</label
+            value="pottery"
+          />Pottery</label
         >
       </div>
       <div class="activity-item">
@@ -55,23 +55,84 @@
           ><input
             type="checkbox"
             name="activities"
-            value="kunsthalle"
-          />exhibition</label
+            value="musuem"
+          />Museum</label
         >
       </div>
       <div class="activity-item">
-        <img src="activities/park.jpeg" alt="park.jpeg" />
+        <img src="activities/park.jpeg" alt="park" />
         <label
           ><input
             type="checkbox"
             name="activities"
-            value="park.jpeg"
-          />park</label
+            value="park"
+          />Park</label
+        >
+      </div>
+      <div class="activity-item">
+        <img src="activities/karaoke.jpg" alt="karaoke" />
+        <label
+          ><input
+            type="checkbox"
+            name="activities"
+            value="karaoke"
+          />Karaoke</label
         >
       </div>
     </div>
-    <button class="button" onclick="location.href='lastpage.html'">
-      Last page ... 
-    </button>
+    <button class="button" onclick="submitToGoogle()">Last page...</button>
+
+    <script>
+function submitToGoogle() {
+
+  // collect activities first
+  const selectedActivities = [];
+
+  document.querySelectorAll(
+    'input[name="activities"]:checked'
+  ).forEach(cb => selectedActivities.push(cb.value));
+
+  localStorage.setItem(
+    "activities",
+    JSON.stringify(selectedActivities)
+  );
+
+  // retrieve stored values
+  const date = localStorage.getItem("date") || "";
+  const food = JSON.parse(localStorage.getItem("food") || "[]").join(", ");
+  const dessert = JSON.parse(localStorage.getItem("dessert") || "[]").join(", ");
+  const activities = selectedActivities.join(", ");
+
+  // create hidden form
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action =
+    "https://docs.google.com/forms/d/e/1FAIpQLSe7T6jGgngmAXH26_lPkSmiR2pireu-wIAImBNMyOIfQV_r0A/formResponse";
+
+  const fields = {
+    "entry.964755930": date,
+    "entry.2113736267": food,
+    "entry.1333686751": dessert,
+    "entry.2037752597": activities
+  };
+
+  for (const name in fields) {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = name;
+    input.value = fields[name];
+    form.appendChild(input);
+  }
+
+  document.body.appendChild(form);
+  form.submit();
+
+  // redirect after small delay
+  setTimeout(() => {
+    window.location.href = "lastpage.html";
+  }, 500);
+}
+</script>
+
   </body>
 </html>

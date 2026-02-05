@@ -11,22 +11,83 @@
     <button class="answerButton" onclick="location.href='thankyou.html'">
       Yes
     </button>
-    <button class="answerButton" id="noButton">I no no wanna o(╥﹏╥)o</button>
+    <button class="answerButton" id="noButton">No</button>
     <br />
-    <img src="please.png" height="498px" width="150px" alt="cat asking question" class="responsive" />
+    <img
+      id="reactionImage"
+      src="pleading/will-you-be-my-valentine.gif"
+      height="498px"
+      width="150px"
+      class="responsive"
+    />
 
     <script>
-      document
-        .getElementById("noButton")
-        .addEventListener("click", function () {
-          var yesButton = document.querySelector(
-            'button[onclick*="thankyou.html"]'
+      const reactionGifs = [
+        "pleading/image2.gif",
+        "pleading/image3.gif",
+        "pleading/image4.gif",
+        "pleading/image5.gif",
+        "pleading/image6.gif",
+      ];
+
+      const persuasionStages = [
+        "No 😶",
+        "Are you sure? 😢",
+        "Really sure?? 🥺",
+        "Think again… 🤔",
+        "Last chance! 😬",
+        "Surely not? 😟",
+        "Give it another thought 💭",
+        "Are you absolutely certain? 😰",
+        "This could be a mistake! ⚠️",
+        "Change of heart maybe? 💗",
+        "Have a heart… please? 🥹",
+        "Don’t be so cold! 🥶💔",
+        "Wouldn’t you reconsider? 😔",
+        "I’ll be really sad… 😞",
+        "You might regret this 😳",
+        "Is that your final answer? 😨",
+        "You’re breaking my heart 💔😭",
+        "Plsss? I’m begging you! 🥺🙏",
+        "Why are you doing this to me?? 😭",
+        "Okay now this feels personal 😤",
+        "This is emotional damage 💀",
+        "I’m running out of hope… 😩",
+        "Fine… but I’ll keep asking 😏",
+      ];
+
+      let stage = 0;
+
+      const noButton = document.getElementById("noButton");
+      const yesButton = document.querySelector(
+        'button[onclick*="thankyou.html"]'
+      );
+      const reactionImage = document.getElementById("reactionImage");
+
+      noButton.addEventListener("click", function () {
+        var currentFontSize = parseInt(
+          window.getComputedStyle(yesButton).fontSize
+        );
+
+        yesButton.style.fontSize = currentFontSize + (10 + stage * 2) + "px";
+
+        if (stage < persuasionStages.length - 1) stage++;
+
+        noButton.innerText = persuasionStages[stage];
+
+        let gifIndex;
+
+        if (stage === 1) {
+          gifIndex = 1;
+        } else {
+          gifIndex = Math.floor(
+            (stage / persuasionStages.length) * reactionGifs.length
           );
-          var currentFontSize = parseInt(
-            window.getComputedStyle(yesButton).fontSize
-          );
-          yesButton.style.fontSize = currentFontSize + 10 + "px"; // Increase font size by 5px
-        });
+        }
+
+        reactionImage.src =
+          reactionGifs[Math.min(gifIndex, reactionGifs.length - 1)];
+      });
     </script>
   </body>
 </html>
